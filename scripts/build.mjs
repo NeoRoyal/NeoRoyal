@@ -19,19 +19,52 @@ const fmt = (n) => n.toLocaleString('en-US');
 // ---------------------------------------------------------------- başlık
 const PHRASES = [
   'Software developer at Faydam İnovasyon',
-  'Data pipelines · FastAPI · React · DuckDB',
-  'Self-healing drone mesh on ESP32',
-  'Competitive programming instructor',
-  'CTF team captain · JunctionX Baku 2nd',
+  'Data pipelines · APIs · dashboards',
+  'Drone mesh networks on ESP32',
+  'Competitive programmer & teacher',
+  'CTF team captain',
 ];
 // Düz renkler (gradyan yok)
-const HC = { bg: '#15122b', grid: '#ffffff', text: '#ffffff', type: '#d8dcff', accent: '#9d8cff', mint: '#7ee0c3',
-  link: '#3b3570', node: '#201b45', muted: '#8f88c0', down: '#ff7a8a' };
+const HC = { bg: '#15122b', grid: '#ffffff', text: '#ffffff', type: '#d8dcff', accent: '#9d8cff', lav: '#c7bfff',
+  mint: '#7ee0c3', link: '#3b3570', node: '#241e4d', muted: '#8f88c0', ground: '#2c2657', down: '#ff7a8a' };
 
-// Sağda NeoWeave'in ağı: paket A → B → D → F gider; B düşer; paket A → C → E → F yoluyla yine ulaşır.
-const NODES = { A: [652, 122], B: [742, 62], C: [748, 184], D: [846, 92], E: [858, 196], F: [940, 136] };
-const LINKS = ['AB', 'AC', 'BC', 'BD', 'CD', 'CE', 'DE', 'DF', 'EF'];
-const ROUTE1 = 'ABDF', ROUTE2 = 'ACEF';
+// Sağdaki hikâye (NeoWeave): baz istasyonu çökmüş, yerdeki telefon SOS gönderir, drone'lar mesajı üsse taşır.
+// Bir drone düşer, sonraki mesaj başka drone'lardan geçerek yine ulaşır. 12 sn'lik döngü.
+const NT = 12;
+const N = { P: [662, 206], D1: [712, 128], D2: [770, 62], D3: [780, 168], D4: [864, 90], D5: [874, 176], B: [952, 196] };
+const LINKS = [['P', 'D1'], ['D1', 'D2'], ['D1', 'D3'], ['D2', 'D3'], ['D2', 'D4'], ['D3', 'D4'], ['D3', 'D5'], ['D4', 'D5'], ['D4', 'B'], ['D5', 'B']];
+const ROUTES = [
+  { ad: 'r1', yol: ['P', 'D1', 'D2', 'D4', 'B'], bas: 6, bit: 30 },
+  { ad: 'r2', yol: ['P', 'D1', 'D3', 'D5', 'B'], bas: 48, bit: 72 },
+];
+const DUSUS = 36, DONUS = 90; // D2 düşer / geri gelir (%)
+
+const f2 = (v) => +v.toFixed(2);
+// Paketin her düğüme varış anı (%): yol uzunluğuna göre
+function varislar(r) {
+  const pts = r.yol.map((k) => N[k]);
+  const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  const top = seg.reduce((a, b) => a + b, 0);
+  let c = 0;
+  return r.yol.map((k, i) => { if (i) c += seg[i - 1]; return [k, f2(r.bas + (r.bit - r.bas) * c / top)]; });
+}
+// Belirli anlarda büyüyüp sönen halka
+function halkaKf(ad, anlar, sure = 6) {
+  let k = '0%{transform:scale(.4);opacity:0}';
+  for (const a of [...anlar].sort((x, y) => x - y)) k += `${f2(a - .01)}%{transform:scale(.4);opacity:0}${a}%{transform:scale(.4);opacity:.9}${f2(a + sure)}%{transform:scale(2);opacity:0}`;
+  return `@keyframes ${ad}{${k}100%{transform:scale(2);opacity:0}}`;
+}
+
+function drone(renk = HC.lav) {
+  return `<g transform="scale(1.35)">
+      <line x1="-14" y1="-2" x2="14" y2="-2" stroke="${renk}" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="-12" y1="-2" x2="-12" y2="-6" stroke="${renk}" stroke-width="1.5"/><line x1="12" y1="-2" x2="12" y2="-6" stroke="${renk}" stroke-width="1.5"/>
+      <ellipse class="rotor" cx="-12" cy="-7" rx="7" ry="1.5" fill="${HC.mint}" fill-opacity=".75"/>
+      <ellipse class="rotor rb" cx="12" cy="-7" rx="7" ry="1.5" fill="${HC.mint}" fill-opacity=".75"/>
+      <rect x="-6.5" y="-4.5" width="13" height="8" rx="3" fill="${HC.node}" stroke="${renk}" stroke-width="1.5"/>
+      <circle class="led" cx="0" cy="6" r="1.5" fill="${HC.mint}"/>
+    </g>`;
+}
 
 function header() {
   const W = 1000, H = 260, T = 18, slot = 100 / PHRASES.length;
@@ -58,16 +91,72 @@ function header() {
     <g id="k${i}"${i ? ' opacity="0"' : ''}><rect class="blink" x="${x0 + 2}" y="${y0 - 17}" width="10" height="22" rx="1.5" fill="${HC.mint}"/></g>`;
   });
 
-  const pt = (k) => NODES[k].join(' ');
-  const route = (r) => 'M' + [...r].map(pt).join(' L');
-  const links = LINKS.map((l) => `<line class="${l.includes('B') ? 'lb' : ''}" x1="${NODES[l[0]][0]}" y1="${NODES[l[0]][1]}" x2="${NODES[l[1]][0]}" y2="${NODES[l[1]][1]}"/>`).join('');
-  const nodes = Object.entries(NODES).map(([k, [x, y]]) =>
-    `<g class="${k === 'B' ? 'nb' : ''}"><circle cx="${x}" cy="${y}" r="9" fill="${HC.node}" stroke="${HC.accent}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.6" fill="${HC.accent}"/></g>`).join('');
-  const [bx, by] = NODES.B;
+  // ---- ağ
+  const ucNokta = (k) => (k === 'P' ? [N.P[0], N.P[1] - 17] : k === 'B' ? [N.B[0], N.B[1] - 30] : N[k]);
+  const yolD = (r) => 'M' + r.yol.map((k) => ucNokta(k).join(' ')).join(' L');
+  let mesh = '';
+  // halkalar: her düğüme paket vardığında
+  const anlar = {};
+  for (const r of ROUTES) for (const [k, a] of varislar(r)) (anlar[k] ||= []).push(a);
+  for (const [k, list] of Object.entries(anlar)) css += halkaKf(`ring${k}`, list);
+  for (const r of ROUTES) {
+    css += `
+    .${r.ad}{animation:${r.ad} ${NT}s linear infinite}
+    @keyframes ${r.ad}{0%,${r.bas}%{stroke-dashoffset:1;opacity:1}${r.bit}%{stroke-dashoffset:0;opacity:1}${r.bit + 8}%,100%{stroke-dashoffset:0;opacity:0}}
+    .p${r.ad}{offset-path:path('${yolD(r)}');offset-rotate:0deg;animation:p${r.ad} ${NT}s linear infinite}
+    @keyframes p${r.ad}{0%,${f2(r.bas - .01)}%{offset-distance:0%;opacity:0}${r.bas}%{offset-distance:0%;opacity:1}${r.bit}%{offset-distance:100%;opacity:1}${r.bit + 2}%,100%{offset-distance:100%;opacity:0}}`;
+  }
+  const varis = ROUTES.map((r) => r.bit);
+  const sos = ROUTES.map((r) => r.bas - 4);
+  css += halkaKf('ringS', sos, 8);
+  css += `@keyframes ok{0%{opacity:0;transform:scale(.4)}${varis.map((v) => `${f2(v - .01)}%{opacity:0;transform:scale(.4)}${v + 1}%{opacity:1;transform:scale(1.15)}${v + 2}%{transform:scale(1)}${v + 9}%{opacity:1}${v + 11}%{opacity:0}`).join('')}100%{opacity:0}}`;
+  css += `@keyframes sos{0%{fill-opacity:.35}${sos.map((v) => `${f2(v - .01)}%{fill-opacity:.35}${v}%{fill-opacity:1}${v + 10}%{fill-opacity:1}${v + 12}%{fill-opacity:.35}`).join('')}100%{fill-opacity:.35}}`;
+
+  const linkler = LINKS.map(([a, b]) => {
+    const [x1, y1] = ucNokta(a), [x2, y2] = ucNokta(b);
+    const yer = a === 'P' || b === 'B';
+    return `<line class="ln${a === 'D2' || b === 'D2' ? ' lb' : ''}${yer ? ' yer' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }).join('');
+  const halka = (k, [x, y], r = 15) => `<circle class="ring" style="animation:ring${k} ${NT}s linear infinite" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${HC.mint}" stroke-width="1.5"/>`;
+  const dronlar = ['D1', 'D2', 'D3', 'D4', 'D5'].map((k, i) => {
+    const [x, y] = N[k];
+    return `${halka(k, [x, y])}<g transform="translate(${x} ${y})"><g class="${k === 'D2' ? 'dus' : ''}"><g class="bob" style="animation-delay:-${(i * 0.7).toFixed(1)}s">${drone()}</g></g></g>`;
+  }).join('\n    ');
+  const [px, py] = N.P, [bx, by] = N.B, [d2x, d2y] = N.D2;
+  const G = 232; // yer çizgisi
+
+  mesh = `
+    <line x1="572" y1="${G}" x2="992" y2="${G}" stroke="${HC.ground}" stroke-width="2"/>
+    <g opacity=".55" stroke="${HC.muted}" stroke-width="1.4" fill="none" stroke-linejoin="round">
+      <path d="M604 ${G} L615 176 L626 ${G} M608.5 212 L621.5 212 M611.5 194 L619 194 M615 176 L615 166"/>
+      <path d="M608 168 A9 9 0 0 1 622 168" stroke-dasharray="2 3"/>
+    </g>
+    <g stroke="${HC.down}" stroke-width="2" stroke-linecap="round"><line x1="624" y1="152" x2="632" y2="160"/><line x1="632" y1="152" x2="624" y2="160"/></g>
+    <g stroke="${HC.link}" stroke-width="1.5">${linkler}</g>
+    ${ROUTES.map((r) => `<path class="rt ${r.ad}" pathLength="1" d="${yolD(r)}"/>`).join('\n    ')}
+    ${halka('S', [px, py - 1], 16)}
+    <g transform="translate(${px} ${py})">
+      <rect x="-9" y="-15" width="18" height="29" rx="3.5" fill="${HC.node}" stroke="${HC.lav}" stroke-width="1.5"/>
+      <line x1="-3" y1="9.5" x2="3" y2="9.5" stroke="${HC.lav}" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="sos" x="0" y="2" text-anchor="middle" font-family="${MONO}" font-size="8" font-weight="700" fill="${HC.down}">SOS</text>
+    </g>
+    ${dronlar}
+    <g class="x" stroke="${HC.down}" stroke-width="2.2" stroke-linecap="round"><line x1="${d2x - 6}" y1="${d2y - 6}" x2="${d2x + 6}" y2="${d2y + 6}"/><line x1="${d2x + 6}" y1="${d2y - 6}" x2="${d2x - 6}" y2="${d2y + 6}"/></g>
+    <g transform="translate(${bx} ${by})" stroke="${HC.lav}" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-16 ${G - by} V2 L0 -9 L16 2 V${G - by}" fill="${HC.node}"/>
+      <rect x="-4" y="${G - by - 12}" width="8" height="12" fill="${HC.bg}"/>
+      <line x1="0" y1="-9" x2="0" y2="-26"/><circle cx="0" cy="-29" r="2.5" fill="${HC.lav}"/>
+      <path d="M-8 -33 A11 11 0 0 1 8 -33" fill="none" stroke-dasharray="2 3"/>
+    </g>
+    ${halka('B', [bx, by - 30], 13)}
+    <g class="ok"><circle cx="${bx + 20}" cy="${by - 34}" r="9" fill="${HC.mint}"/><path d="M${bx + 15.5} ${by - 34} l3 3.2 l5.5 -6" fill="none" stroke="${HC.bg}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <circle class="pk pr1" r="9" fill="${HC.mint}" fill-opacity=".25"/><circle class="pk pr1" r="4.5" fill="${HC.mint}"/>
+    <circle class="pk pr2" r="9" fill="${HC.mint}" fill-opacity=".25"/><circle class="pk pr2" r="4.5" fill="${HC.mint}"/>
+    <text x="782" y="252" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${HC.muted}" letter-spacing=".5">self-healing drone mesh · ESP32 · ESP-NOW</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="ttl desc">
   <title id="ttl">Royal Hasanov · neoroyal</title>
-  <desc id="desc">${PHRASES.map(esc).join('. ')}. On the right, a mesh network: a packet travels from node to node, one node drops out, and the packet takes another route.</desc>
+  <desc id="desc">${PHRASES.map(esc).join('. ')}. On the right: the cell tower is down, a phone sends an SOS, and drones relay it to a base. One drone falls, and the next message reaches the base through other drones.</desc>
   <defs>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="${HC.grid}"/></pattern>
     <clipPath id="card"><rect width="${W}" height="${H}" rx="16"/></clipPath>
@@ -79,33 +168,34 @@ function header() {
     .rise2{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
     @keyframes rise{from{opacity:0;transform:translateY(12px)}}
     ${css}
-    /* ağ: 10 sn'lik döngü. 0–34 paket üst yoldan, 38 B düşer, 44–80 paket alt yoldan, 92 B geri gelir */
-    .r1,.r2{fill:none;stroke:${HC.mint};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-    .r1{animation:r1 10s linear infinite}.r2{animation:r2 10s linear infinite}
-    @keyframes r1{0%{stroke-dashoffset:1;opacity:1}30%{stroke-dashoffset:0;opacity:1}36%,100%{stroke-dashoffset:0;opacity:0}}
-    @keyframes r2{0%,44%{stroke-dashoffset:1;opacity:1}76%{stroke-dashoffset:0;opacity:1}84%,100%{stroke-dashoffset:0;opacity:0}}
-    .p1,.p2{offset-rotate:0deg}
-    .p1{offset-path:path('${route(ROUTE1)}');animation:p1 10s linear infinite}
-    .p2{offset-path:path('${route(ROUTE2)}');animation:p2 10s linear infinite}
-    @keyframes p1{0%{offset-distance:0%;opacity:1}30%{offset-distance:100%;opacity:1}33%,100%{offset-distance:100%;opacity:0}}
-    @keyframes p2{0%,43%{offset-distance:0%;opacity:0}44%{opacity:1}76%{offset-distance:100%;opacity:1}79%,100%{offset-distance:100%;opacity:0}}
-    .nb,.lb{animation:down 10s step-end infinite}
-    @keyframes down{0%{opacity:1}38%{opacity:.22}92%{opacity:1}}
-    .x{opacity:0;animation:x 10s step-end infinite}
-    @keyframes x{0%{opacity:0}38%{opacity:1}92%{opacity:0}}
-    @media (prefers-reduced-motion: reduce){*{animation:none!important}.p1,.p2{opacity:0}}
+    .ln{stroke-dasharray:3 5;animation:flow 1.6s linear infinite}
+    .ln.yer{stroke-dasharray:2 6}
+    @keyframes flow{to{stroke-dashoffset:-16}}
+    .rt{fill:none;stroke:${HC.mint};stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+    .ring,.ok,.x{transform-box:fill-box;transform-origin:center}
+    .ok{opacity:0;animation:ok ${NT}s linear infinite}
+    .sos{animation:sos ${NT}s linear infinite}
+    .rotor{transform-box:fill-box;transform-origin:center;animation:spin .16s linear infinite}
+    .rb{animation-delay:-.08s}
+    @keyframes spin{50%{transform:scaleX(.2)}}
+    .led{animation:blink 1.2s steps(1) infinite}
+    .bob{animation:bob 3.2s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-4px)}}
+    .dus{transform-box:fill-box;transform-origin:center;animation:dus ${NT}s linear infinite}
+    @keyframes dus{0%,${DUSUS}%{transform:translate(0,0) rotate(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,1,1)}
+      ${DUSUS + 7}%{transform:translate(10px,70px) rotate(40deg);opacity:0}
+      ${DONUS - 6}%{transform:translate(0,-40px) rotate(0);opacity:0;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+      ${DONUS}%,100%{transform:translate(0,0) rotate(0);opacity:1}}
+    .lb{animation:flow 1.6s linear infinite,kop ${NT}s step-end infinite}
+    @keyframes kop{0%{opacity:1}${DUSUS}%{opacity:.12}${DONUS}%{opacity:1}}
+    .x{opacity:0;animation:x ${NT}s linear infinite}
+    @keyframes x{0%,${DUSUS}%{opacity:0;transform:scale(.4)}${DUSUS + 1}%{opacity:1;transform:scale(1.3)}${DUSUS + 3}%{transform:scale(1)}${DUSUS + 10}%{opacity:1}${DUSUS + 14}%,100%{opacity:0}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important}.pk,.ring{opacity:0}}
   </style>
   <g clip-path="url(#card)">
     <rect width="${W}" height="${H}" fill="${HC.bg}"/>
     <rect width="${W}" height="${H}" fill="url(#grid)" opacity=".05"/>
-    <g stroke="${HC.link}" stroke-width="1.5">${links}</g>
-    <path class="r1" pathLength="1" d="${route(ROUTE1)}"/>
-    <path class="r2" pathLength="1" d="${route(ROUTE2)}"/>
-    ${nodes}
-    <g class="x" stroke="${HC.down}" stroke-width="2" stroke-linecap="round"><line x1="${bx - 5}" y1="${by - 5}" x2="${bx + 5}" y2="${by + 5}"/><line x1="${bx + 5}" y1="${by - 5}" x2="${bx - 5}" y2="${by + 5}"/></g>
-    <circle class="p1" r="5" fill="${HC.mint}"/>
-    <circle class="p2" r="5" fill="${HC.mint}"/>
-    <text x="796" y="244" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${HC.muted}" letter-spacing=".5">self-healing mesh · ESP-NOW · AES-256-GCM</text>
+    ${mesh}
     <g class="rise"><text x="64" y="84" font-family="${MONO}" font-size="16" fill="${HC.accent}" letter-spacing="1">~/neoroyal</text>
       <text x="62" y="144" font-family="${FONT}" font-size="56" font-weight="800" fill="${HC.text}" letter-spacing="-1">Royal Hasanov</text></g>
     <g class="rise2"><text x="64" y="${y0}" font-family="${MONO}" font-size="${fs}" fill="${HC.mint}" font-weight="700">&gt;</text>

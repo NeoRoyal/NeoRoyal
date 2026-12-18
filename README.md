@@ -1,120 +1,124 @@
 <p align="center">
-  <img src="assets/header.svg" alt="Royal Hasanov: software developer at Faydam İnovasyon, founder of NeoWeave and NeoCourse" width="100%">
+  <img src="assets/header.svg" alt="Royal Hasanov: software developer at Faydam İnovasyon. Animation: drones relay an SOS message to a base and reroute when one drone falls." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/neoroyal"><img src="https://img.shields.io/badge/LinkedIn-neoroyal-6959cd?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <img src="https://img.shields.io/badge/Based_in-Eskişehir,_Türkiye-1f8fa8?style=flat-square" alt="Based in Eskişehir, Türkiye">
-  <img src="https://img.shields.io/badge/Speaks-AZ_·_TR_·_EN_·_RU-3b3570?style=flat-square" alt="Speaks Azerbaijani, Turkish, English, Russian">
+  <a href="https://www.linkedin.com/in/neoroyal"><img src="https://img.shields.io/badge/LinkedIn-neoroyal-0a66c2?style=for-the-badge" alt="LinkedIn"></a>
+  <img src="https://img.shields.io/badge/Eskişehir-Türkiye-1f8fa8?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Eskişehir, Türkiye">
+  <img src="https://img.shields.io/badge/AZ_·_TR_·_EN_·_RU-languages-3b3570?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Azerbaijani, Turkish, English, Russian">
 </p>
 
-### About me
+### 👋 About me
 
-I'm a software developer at **Faydam İnovasyon** in Eskişehir. I build internal software end to end: data pipelines that clean up raw machine and sensor logs, APIs on top of them, and the web apps people actually use, where every number opens up into the records behind it.
+- 💼 Software developer at **Faydam İnovasyon** in Eskişehir
+- 🚁 Founder of **NeoWeave**, a drone network for disaster areas
+- 🧑‍🏫 Founder of **NeoCourse**, programming lessons up to competitive programming
+- 🎓 Student at **Anadolu University**, FLEX exchange alumnus (Louisiana)
+- 🌍 From Ganja, Azerbaijan
 
-Outside work I founded **NeoWeave**, a drone-based mesh network for disaster areas, and **NeoCourse**, where I teach programming from the basics up to competitive programming. I'm from Azerbaijan: I went to a physics, math and informatics lyceum in Ganja, spent a year at a high school in Louisiana as a FLEX exchange student, and now study at **Anadolu University**.
+### 🛠️ What I build
 
-### What I build
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/icons/loop.svg" width="52" align="left" alt="">
+<b>Faydam Loop</b><br>
+<sub>Analytics platform for fleets of field machines</sub>
+<br clear="left">
 
-<details open>
-<summary><b>Faydam Loop</b> &nbsp;·&nbsp; analytics platform for fleets of field machines</summary>
-<br>
+- Raw machine logs in, clear dashboards out
+- Every number opens up to the original record
+- Startup cache: 43 s → 3.5 s
 
-- Turns raw error, usage and telemetry logs into a management dashboard. Every figure drills down to the machine, the day and the original log line.
-- Python data pipeline (pandas, statsmodels, DuckDB, Parquet) with tests that check the output against verified reference numbers.
-- A persistent cache for intermediate tables cut startup precomputation from 43 s to 3.5 s.
-- Multi-project platform: each product has its own data, routes and roles, on one shared base with role-based access, two-factor login and an audit log.
-- Streaming CSV and Excel exports up to a million rows, lazy-loaded frontend with a bundle size budget checked in CI, strict security headers.
+<img src="https://skillicons.dev/icons?i=python,fastapi,react,ts,vite,githubactions" height="32" alt="Python, FastAPI, React, TypeScript, Vite, GitHub Actions">
+</td>
+<td width="50%" valign="top">
+<img src="assets/icons/fleet.svg" width="52" align="left" alt="">
+<b>Fleet operations</b><br>
+<sub>Routing and live tracking for collection trucks</sub>
+<br clear="left">
 
-`Python` `FastAPI` `DuckDB` `pandas` `statsmodels` `React` `TypeScript` `Vite` `ECharts` `GitHub Actions`
-</details>
+- Route planning with Google OR-Tools
+- Live map with full-day replay
+- QR and WhatsApp pickup requests
 
-<details open>
-<summary><b>Fleet operations platform</b> &nbsp;·&nbsp; routing and live tracking for collection trucks</summary>
-<br>
+<img src="https://skillicons.dev/icons?i=python,fastapi,react,ts,docker" height="32" alt="Python, FastAPI, React, TypeScript, Docker">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/icons/cold.svg" width="52" align="left" alt="">
+<b>Cold-chain monitoring</b><br>
+<sub>Temperature analytics for critical storage</sub>
+<br clear="left">
 
-- Vehicle routing with capacity and time-window constraints (Google OR-Tools), including re-planning for a truck already on the road.
-- Live vehicle tracking over WebSockets with full-day replay: where each truck was, what it picked up, how far it went.
-- QR pickup requests without an app or login, and a WhatsApp Business integration that reads incoming messages and opens requests.
-- Multi-tenant roles (admin, operator, sub-operator, driver), bag and seal custody tracking, a mobile driver view, CSV reports.
+- Sensor history for every unit
+- Threshold breaches and data gaps
+- Each unit on its own, no averages
 
-`Python` `FastAPI` `SQLAlchemy` `OR-Tools` `WebSockets` `React` `TypeScript` `Docker`
-</details>
+<img src="https://skillicons.dev/icons?i=python,react,ts,vite" height="32" alt="Python, React, TypeScript, Vite">
+</td>
+<td width="50%" valign="top">
+<img src="assets/icons/neoweave.svg" width="52" align="left" alt="">
+<b>NeoWeave</b><br>
+<sub>Self-healing drone network for disaster areas</sub>
+<br clear="left">
 
-<details open>
-<summary><b>Cold-chain monitoring</b> &nbsp;·&nbsp; sensor analytics for temperature-critical storage</summary>
-<br>
+- ESP32 payload on any drone
+- Finds a new path when a drone drops
+- AES-256-GCM encrypted messages
 
-- Data package built from logger exports: per-unit temperature history, threshold breaches, gaps in measurements and late-arriving batches.
-- Each unit is reported on its own, never as an average that could hide one failing unit.
+<img src="https://skillicons.dev/icons?i=cpp,arduino" height="32" alt="C++, Arduino"> &nbsp;<sub><b>ESP32 · ESP-NOW</b></sub>
+</td>
+</tr>
+</table>
 
-`Python` `DuckDB` `Parquet` `React` `TypeScript`
-</details>
+### 🧩 Side projects
 
-<details open>
-<summary><b>NeoWeave</b> &nbsp;·&nbsp; self-healing communication network for disaster areas</summary>
-<br>
+| | Project | Built with |
+|:-:|---|---|
+| 🦡 | **HeyPorsuk** · campus app for students in Eskişehir | <img src="https://skillicons.dev/icons?i=react,supabase,postgres,ts" height="26" alt="React Native, Supabase, PostgreSQL, TypeScript"> |
+| 🏠 | **evcik.az** · daily rental homes in Azerbaijan | <img src="https://skillicons.dev/icons?i=nextjs,prisma,postgres,docker" height="26" alt="Next.js, Prisma, PostgreSQL, Docker"> |
+| 📚 | **NeoDerslik** · lessons in algorithms, AI and security | <img src="https://skillicons.dev/icons?i=react,vite,supabase,tailwind" height="26" alt="React, Vite, Supabase, Tailwind CSS"> |
+| 📦 | **Depo Evin** · website for a storage business | <img src="https://skillicons.dev/icons?i=html,css,js" height="26" alt="HTML, CSS, JavaScript"> |
 
-- A standalone ESP32 payload that attaches to any drone. The drones form a mesh over ESP-NOW (MAC-to-MAC) links.
-- Multi-hop routing that finds a new path when a node drops out, which is what the animation at the top shows.
-- AES-256-GCM encryption. The payload runs separately from the flight controller, so it adds no flight risk.
-- 1st place at Anadolu University's "Hayalden Gerçeğe" idea competition and the "Most Creative Solution" award at 26ALTI26.
+### 🏆 Highlights
 
-`C++` `ESP32` `ESP-NOW` `AES-256-GCM`
-</details>
+- 🥇 **1st place**, "Hayalden Gerçeğe" idea competition, Anadolu University, with NeoWeave
+- 💡 **Most Creative Solution**, 26ALTI26, Eskişehir Metropolitan Municipality, with NeoWeave
+- 🚩 **1st place**, international CTF (ACOA), as team captain
+- 🥈 **2nd place**, JunctionX Baku 2024 hackathon
+- 🥉 **3rd place**, STARTUPUS Entrepreneurship Workshop 2025, with NeoDerslik
+- 🌆 **Category winner**, Ecocity smart-city competition, ADA University
+- 🤖 **National finalist**, Technoxian World Robotics Championship
 
-<details>
-<summary><b>Side projects</b></summary>
-<br>
+### 🧑‍🏫 Teaching
 
-| Project | What it is | Stack |
-|---|---|---|
-| **HeyPorsuk** | Campus app for university students in Eskişehir: mobile app, admin panel and shared packages in one monorepo | `Expo` `React Native` `Supabase` `PostgreSQL` `TanStack Query` `Zustand` `pnpm` |
-| **evcik.az** | Daily rental homes in Azerbaijan: catalog, then online booking with OTP login and payment webhooks | `Next.js` `Prisma` `PostgreSQL` `next-intl` `Vitest` `Docker` |
-| **NeoDerslik** | Learning platform for algorithms, AI and cyber security, with math rendering in lessons | `React` `Vite` `Supabase` `Tailwind` `KaTeX` |
-| **Depo Evin** | Static site for a storage business, built for search and AI search visibility | `HTML` `CSS` `JavaScript` |
+- 🎯 Taught a 5-week C++ competitive programming bootcamp for **GDG on Campus Bilkent**
+- 🏅 My students in Ganja won medals at national informatics olympiads
+- 🛡️ Three summers of cyber security camps at ACOA (2021–2023)
 
-</details>
+### 📜 Certifications
 
-### Algorithms and teaching
+<p>
+  <img src="https://img.shields.io/badge/Claude_Academy-MCP_Advanced-d97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Academy: Model Context Protocol, Advanced Topics">
+  <img src="https://img.shields.io/badge/GDG_on_Campus-Instructor-4285f4?style=flat-square&logo=google&logoColor=white" alt="GDG on Campus Bilkent: Certificate of Instruction">
+  <img src="https://img.shields.io/badge/TryHackMe-Jr_Penetration_Tester-212c42?style=flat-square&logo=tryhackme&logoColor=white" alt="TryHackMe: Junior Penetration Tester">
+  <img src="https://img.shields.io/badge/freeCodeCamp-JS_Algorithms-0a0a23?style=flat-square&logo=freecodecamp&logoColor=white" alt="freeCodeCamp: JavaScript Algorithms and Data Structures">
+  <img src="https://img.shields.io/badge/HackerRank-Problem_Solving-2ec866?style=flat-square&logo=hackerrank&logoColor=white" alt="HackerRank: Problem Solving">
+  <img src="https://img.shields.io/badge/Sabancı_University-ML_&_AI-6959cd?style=flat-square" alt="Sabancı University: Machine Learning and AI">
+  <img src="https://img.shields.io/badge/IELTS-7.5-c8102e?style=flat-square" alt="IELTS Academic 7.5">
+</p>
 
-- Competitive programming in **C++** since the lyceum years. Several of my students in Ganja won medals at national informatics olympiads.
-- Taught the 5-week *Introduction to Competitive Programming with C++* bootcamp for **GDG on Campus Bilkent University**: from C++ basics through STL, binary search, prefix sums, greedy and recursion to graphs, DFS and BFS, with a live Codeforces problem every lesson.
-- Founder and instructor of **NeoCourse**, earlier **NeoDerslik**.
+### 🧰 Tech stack
 
-### Security
+<p>
+  <img src="https://skillicons.dev/icons?i=python,ts,js,cpp,c,bash,fastapi,nodejs,postgres,sqlite,supabase,prisma,react,nextjs,vite,tailwind,html,css,docker,githubactions,git,linux,cloudflare,vercel,arduino,raspberrypi&perline=13" alt="Python, TypeScript, JavaScript, C++, C, Bash, FastAPI, Node.js, PostgreSQL, SQLite, Supabase, Prisma, React, Next.js, Vite, Tailwind CSS, HTML, CSS, Docker, GitHub Actions, Git, Linux, Cloudflare, Vercel, Arduino, Raspberry Pi">
+</p>
 
-- Team captain of the 1st place team at the **ACOA international CTF** (2023).
-- Three summers of the **ACOA International Cyber Summer Camp** (2021–2023) and the TryHackMe *Junior Penetration Tester* path.
+<sub>Also: DuckDB · pandas · OR-Tools · ECharts · WebSockets · Expo · ESP32 · Claude Code</sub>
 
-### Awards
-
-| Year | Award | Project |
-|---|---|---|
-| 2026 | "Most Creative Solution", 26ALTI26, Eskişehir Metropolitan Municipality | NeoWeave |
-| 2026 | 1st place, "Hayalden Gerçeğe" idea competition, Anadolu University | NeoWeave |
-| 2025 | 3rd place, STARTUPUS Entrepreneurship Workshop, Anadolu University | NeoDerslik |
-| 2024 | 2nd place, JunctionX Baku, a 36-hour hackathon on AI in the green economy | Agrochar |
-| 2023 | 1st place, international CTF, ACOA Cyber Summer School (team captain) | |
-| 2023 | Category winner, Ecocity smart-city competition, ADA University | |
-| 2022 | National finalist, Technoxian World Robotics Championship (Azerbaijan) | |
-
-### Certifications
-
-Anthropic Claude Academy: *Model Context Protocol, Advanced Topics* &nbsp;·&nbsp; GDG on Campus Bilkent: *Certificate of Instruction* &nbsp;·&nbsp; Sabancı University: *Machine Learning & AI*, *Creative Coding* &nbsp;·&nbsp; TryHackMe: *Junior Penetration Tester* &nbsp;·&nbsp; freeCodeCamp: *JavaScript Algorithms & Data Structures* &nbsp;·&nbsp; HackerRank: *Python, Problem Solving* &nbsp;·&nbsp; IELTS Academic 7.5 &nbsp;·&nbsp; FLEX Program
-
-### Tech I use
-
-| Area | Tools |
-|---|---|
-| **Languages** | <img src="https://skillicons.dev/icons?i=python,ts,js,cpp,c,bash&perline=10" height="40" alt="Python, TypeScript, JavaScript, C++, C, Bash"> |
-| **Backend and data** | <img src="https://skillicons.dev/icons?i=fastapi,nodejs,postgres,sqlite,supabase,prisma&perline=10" height="40" alt="FastAPI, Node.js, PostgreSQL, SQLite, Supabase, Prisma"> &nbsp; DuckDB, pandas, Parquet |
-| **Frontend and mobile** | <img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,html,css&perline=10" height="40" alt="React, Next.js, Vite, Tailwind CSS, HTML, CSS"> &nbsp; Expo, React Native |
-| **Infrastructure** | <img src="https://skillicons.dev/icons?i=docker,githubactions,git,linux,cloudflare,vercel&perline=10" height="40" alt="Docker, GitHub Actions, Git, Linux, Cloudflare, Vercel"> |
-| **Hardware** | <img src="https://skillicons.dev/icons?i=arduino,raspberrypi&perline=10" height="40" alt="Arduino, Raspberry Pi"> &nbsp; ESP32, ESP-NOW |
-| **Also** | OR-Tools, statsmodels, ECharts, WebSockets, SQLAlchemy, Model Context Protocol, Claude Code |
-
-### Activity
+### 📈 Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
@@ -126,8 +130,8 @@ Anthropic Claude Academy: *Model Context Protocol, Advanced Topics* &nbsp;·&nbs
   <img src="https://raw.githubusercontent.com/NeoRoyal/NeoRoyal/output/snake-light.svg" alt="A snake eating the contribution graph" width="100%">
 </picture>
 
-<sub>Most of my work lives in private repositories, so the cards above count those contributions without showing their contents. They refresh every day.</sub>
+<sub>Most of my work is in private repositories. The cards count it without showing it, and refresh every day.</sub>
 
-### Off the keyboard
+### ♟️ Off the keyboard
 
-Guitar, chess, and books: Jung's *Red Book*, Camus' *The Myth of Sisyphus*, Dostoevsky's *The Brothers Karamazov*. Jazz, Azerbaijani estrada and acoustic songs in the background.
+🎸 Guitar &nbsp;·&nbsp; ♟️ Chess &nbsp;·&nbsp; 📚 Jung, Camus, Dostoevsky &nbsp;·&nbsp; 🎷 Jazz and Azerbaijani estrada
