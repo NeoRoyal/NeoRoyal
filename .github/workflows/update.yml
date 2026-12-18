@@ -34,3 +34,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
           git diff --cached --quiet || (git commit -m "Update profile cards" && git push)
+
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#5a48c7&color_dots=#ebedf0,#d9d3ff,#b2a5ff,#7c6be0,#4f3dbf
+            dist/snake-dark.svg?color_snake=#7ee0c3&color_dots=#1b1f2a,#2f2770,#4b3aa8,#6959cd,#a99cff
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: Update snake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
