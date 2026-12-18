@@ -22,15 +22,13 @@ I'm also a student at **Anadolu University** and the founder of **NeoDerslik** a
 
 ### Highlights
 
-| | |
-|:--|:--|
-| 🥇 **1st place**, international CTF (ACOA) | Team captain |
-| 🥈 **2nd place**, one of Europe's largest hackathons | Plus an award for the *Ecocity* smart-city project |
-| 🥉 **3rd place**, STARTUPUS Entrepreneurship Workshop 2025 | With NeoDerslik, Anadolu University |
-| 🚁 **Girişimci Yıldızları 2026**, Anadolu University | Drone-based communication network for disaster areas |
-| 🛡️ **3 years of cyber security training** | Azerbaijan Cyber Security Organizations Association (ACOA) |
-| 🎓 **Sabancı University** | Machine Learning & AI and Creative Coding programs |
-| 🧑‍🏫 **Volunteer programming teacher** | Mentoring olympiad students in Ganja |
+- 🥇 **1st place** in an international CTF (ACOA), as team captain
+- 🥈 **2nd place** at one of Europe's largest hackathons, plus an award for the *Ecocity* smart-city project
+- 🥉 **3rd place** at STARTUPUS Entrepreneurship Workshop 2025 (Anadolu University) with NeoDerslik
+- 🚁 **Girişimci Yıldızları 2026** (Anadolu University): a drone-based communication network for disaster areas
+- 🛡️ **3 years of cyber security training** at the Azerbaijan Cyber Security Organizations Association (ACOA)
+- 🎓 **Sabancı University** Machine Learning & AI and Creative Coding programs
+- 🧑‍🏫 **Volunteer programming teacher** in Ganja, mentoring olympiad students
 
 ### Tech I use
 

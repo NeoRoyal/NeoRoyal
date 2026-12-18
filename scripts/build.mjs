@@ -212,8 +212,8 @@ function card(cal, theme, updated) {
     @media (prefers-reduced-motion: reduce){*{animation:none!important}}
   </style>
   <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="${t.bg}" stroke="${t.border}"/>
-  <text x="${gx}" y="40" font-size="17" font-weight="700" fill="${t.text}">Activity</text>
-  <text x="${gx + 72}" y="40" font-size="13" fill="${t.muted}">public and private repositories</text>
+  <text x="${gx}" y="40" font-size="17" font-weight="700" fill="${t.text}">Last 12 months</text>
+  <text x="${gx + 128}" y="40" font-size="13" fill="${t.muted}">public and private repositories</text>
   <text x="${W - gx}" y="40" font-size="12" fill="${t.muted}" text-anchor="end">updated ${esc(updated)}</text>
   ${tileSvg}
   ${months}
