@@ -101,19 +101,19 @@
 ### 📜 Certifications
 
 <p>
-  <img src="https://img.shields.io/badge/Claude_Academy-MCP_Advanced-d97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Academy: Model Context Protocol, Advanced Topics">
-  <img src="https://img.shields.io/badge/GDG_on_Campus-Instructor-4285f4?style=flat-square&logo=google&logoColor=white" alt="GDG on Campus Bilkent: Certificate of Instruction">
-  <img src="https://img.shields.io/badge/TryHackMe-Jr_Penetration_Tester-212c42?style=flat-square&logo=tryhackme&logoColor=white" alt="TryHackMe: Junior Penetration Tester">
-  <img src="https://img.shields.io/badge/freeCodeCamp-JS_Algorithms-0a0a23?style=flat-square&logo=freecodecamp&logoColor=white" alt="freeCodeCamp: JavaScript Algorithms and Data Structures">
-  <img src="https://img.shields.io/badge/HackerRank-Problem_Solving-2ec866?style=flat-square&logo=hackerrank&logoColor=white" alt="HackerRank: Problem Solving">
-  <img src="https://img.shields.io/badge/Sabancı_University-ML_&_AI-6959cd?style=flat-square" alt="Sabancı University: Machine Learning and AI">
-  <img src="https://img.shields.io/badge/IELTS-7.5-c8102e?style=flat-square" alt="IELTS Academic 7.5">
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/Claude_Academy-MCP_Advanced-d97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Academy: Model Context Protocol, Advanced Topics"></a>
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/GDG_on_Campus-Instructor-4285f4?style=flat-square&logo=google&logoColor=white" alt="GDG on Campus Bilkent: Certificate of Instruction"></a>
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/TryHackMe-Jr_Penetration_Tester-212c42?style=flat-square&logo=tryhackme&logoColor=white" alt="TryHackMe: Junior Penetration Tester"></a>
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/freeCodeCamp-JS_Algorithms-0a0a23?style=flat-square&logo=freecodecamp&logoColor=white" alt="freeCodeCamp: JavaScript Algorithms and Data Structures"></a>
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/HackerRank-Problem_Solving-2ec866?style=flat-square&logo=hackerrank&logoColor=white" alt="HackerRank: Problem Solving"></a>
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/Sabancı_University-ML_&_AI-6959cd?style=flat-square" alt="Sabancı University: Machine Learning and AI"></a>
+  <a href="https://www.linkedin.com/in/neoroyal/details/certifications/"><img src="https://img.shields.io/badge/IELTS-7.5-c8102e?style=flat-square" alt="IELTS Academic 7.5"></a>
 </p>
 
 ### 🧰 Tech stack
 
 <p>
-  <img src="https://skillicons.dev/icons?i=python,ts,js,cpp,c,bash,fastapi,nodejs,postgres,sqlite,supabase,prisma,react,nextjs,vite,tailwind,html,css,docker,githubactions,git,linux,cloudflare,vercel,arduino,raspberrypi&perline=13" alt="Python, TypeScript, JavaScript, C++, C, Bash, FastAPI, Node.js, PostgreSQL, SQLite, Supabase, Prisma, React, Next.js, Vite, Tailwind CSS, HTML, CSS, Docker, GitHub Actions, Git, Linux, Cloudflare, Vercel, Arduino, Raspberry Pi">
+  <a href="https://www.linkedin.com/in/neoroyal/details/skills/"><img src="https://skillicons.dev/icons?i=python,ts,js,cpp,c,bash,fastapi,nodejs,postgres,sqlite,supabase,prisma,react,nextjs,vite,tailwind,html,css,docker,githubactions,git,linux,cloudflare,vercel,arduino,raspberrypi&perline=13" alt="Python, TypeScript, JavaScript, C++, C, Bash, FastAPI, Node.js, PostgreSQL, SQLite, Supabase, Prisma, React, Next.js, Vite, Tailwind CSS, HTML, CSS, Docker, GitHub Actions, Git, Linux, Cloudflare, Vercel, Arduino, Raspberry Pi"></a>
 </p>
 
 <sub>Also: DuckDB · pandas · OR-Tools · ECharts · WebSockets · Expo · ESP32 · Claude Code</sub>
