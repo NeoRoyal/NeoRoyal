@@ -80,6 +80,7 @@
 | 🦡 | **HeyPorsuk** · campus app for students in Eskişehir | <img src="https://skillicons.dev/icons?i=react,supabase,postgres,ts" height="26" alt="React Native, Supabase, PostgreSQL, TypeScript"> |
 | 🏠 | **evcik.az** · daily rental homes in Azerbaijan | <img src="https://skillicons.dev/icons?i=nextjs,prisma,postgres,docker" height="26" alt="Next.js, Prisma, PostgreSQL, Docker"> |
 | 📚 | **NeoDerslik** · lessons in algorithms, AI and security | <img src="https://skillicons.dev/icons?i=react,vite,supabase,tailwind" height="26" alt="React, Vite, Supabase, Tailwind CSS"> |
+| 📈 | **NeoBorsa** · daily BIST 30 stock signals, built for my own use | <img src="https://skillicons.dev/icons?i=nextjs,ts,postgres,vercel" height="26" alt="Next.js, TypeScript, PostgreSQL, Vercel"> |
 | 📦 | **Depo Evin** · website for a storage business | <img src="https://skillicons.dev/icons?i=html,css,js" height="26" alt="HTML, CSS, JavaScript"> |
 
 ### 🏆 Highlights
