@@ -71,6 +71,32 @@
 <img src="https://skillicons.dev/icons?i=cpp,arduino" height="32" alt="C++, Arduino"> &nbsp;<sub><b>ESP32 · ESP-NOW</b></sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/icons/evcik.svg" width="52" align="left" alt="">
+<b>evcik.az</b><br>
+<sub>Booking platform for daily rental homes in Azerbaijan</sub>
+<br clear="left">
+
+- Search by region, dates and guests
+- The database itself blocks double bookings
+- Separate panels for owners and admins
+
+<img src="https://skillicons.dev/icons?i=nextjs,ts,prisma,postgres,tailwind,docker" height="32" alt="Next.js, TypeScript, Prisma, PostgreSQL, Tailwind CSS, Docker">
+</td>
+<td width="50%" valign="top">
+<img src="assets/icons/neoborsa.svg" width="52" align="left" alt="">
+<b>NeoBorsa</b><br>
+<sub>Daily BIST 30 stock signals, built for my own use</sub>
+<br clear="left">
+
+- Reads the official exchange bulletin every evening
+- Buy and sell signals as phone notifications
+- Every signal shows the number behind it
+
+<img src="https://skillicons.dev/icons?i=nextjs,ts,postgres,vercel" height="32" alt="Next.js, TypeScript, PostgreSQL, Vercel">
+</td>
+</tr>
 </table>
 
 ### 🧩 Side projects
@@ -78,9 +104,7 @@
 | | Project | Built with |
 |:-:|---|---|
 | 🦡 | **HeyPorsuk** · campus app for students in Eskişehir | <img src="https://skillicons.dev/icons?i=react,supabase,postgres,ts" height="26" alt="React Native, Supabase, PostgreSQL, TypeScript"> |
-| 🏠 | **evcik.az** · daily rental homes in Azerbaijan | <img src="https://skillicons.dev/icons?i=nextjs,prisma,postgres,docker" height="26" alt="Next.js, Prisma, PostgreSQL, Docker"> |
 | 📚 | **NeoDerslik** · lessons in algorithms, AI and security | <img src="https://skillicons.dev/icons?i=react,vite,supabase,tailwind" height="26" alt="React, Vite, Supabase, Tailwind CSS"> |
-| 📈 | **NeoBorsa** · daily BIST 30 stock signals, built for my own use | <img src="https://skillicons.dev/icons?i=nextjs,ts,postgres,vercel" height="26" alt="Next.js, TypeScript, PostgreSQL, Vercel"> |
 | 📦 | **Depo Evin** · website for a storage business | <img src="https://skillicons.dev/icons?i=html,css,js" height="26" alt="HTML, CSS, JavaScript"> |
 
 ### 🏆 Highlights
